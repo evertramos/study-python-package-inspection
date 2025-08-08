@@ -4,6 +4,15 @@ FROM python:3.13-alpine3.22
 # Evita interação nos pacotes
 ENV DEBIAN_FRONTEND=noninteractive
 
+# Instala dependências do sistema, incluindo libpcap e compiladores
+RUN apk add --no-cache \
+    libpcap-dev \
+    libffi-dev \
+    gcc \
+    musl-dev \
+    python3-dev \
+    libgcc
+
 # Fixa a pasta de trabalho
 WORKDIR /usr/src/app
 

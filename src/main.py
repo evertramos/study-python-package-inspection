@@ -3,16 +3,18 @@
 
 # Import print functions
 from utils.print import sucesso, aviso, padrao, erro, pergunta
+from net.inspect import inspect_packages
+from scapy.all import sniff
 
 # Escrever suas funções aqui
 def main():
-    sucesso('Sua função principal')
+    sniff(filter="ip", prn=inspect_packages, count=1)
 
 # Menu da aplicação
 while True:
     print()
     padrao('Menu Principal:')
-    padrao('1. Opção 1')
+    padrao('1. Inspecionar pacotes')
     padrao('2. Opção 2')
     padrao('0. Sair')
     print()
